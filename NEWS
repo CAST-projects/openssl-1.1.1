@@ -5,6 +5,20 @@
   This file gives a brief overview of the major changes between each OpenSSL
   release. For more details please read the CHANGES file.
 
+  Major changes between 1.1.1zh and 1.1.1zk [8 Dec 2026]
+
+      o Fixed DTLS retransmission of handshake messages from a stale buffer offset. (CVE-2026-84782)
+      o Fixed heap buffer overflow in CMS key unwrapping (AES-WRAP-PAD). (CVE-2026-63072)
+      o Fixed excessive memory use buffering DTLS records for a future epoch. (CVE-2026-54874)
+      o Fixed excessive memory allocation in relative CRLDP processing. (CVE-2026-35189)
+      o Fixed timing side-channel in scalar multiplication for non-NIST EC curves. (CVE-2026-54872)
+      o Fixed denial of service on unauthenticated and undersized DTLS 1.2 AEAD records. (CVE-2026-75806)
+      o Fixed timing side-channel in SM2 signature generation. (CVE-2026-77696)
+      o Fixed use-after-free in PEM_X509_INFO_read_bio() when appending to a
+        caller-supplied stack fails. (CVE-2026-107493)
+      o Fixed infinite loop in CMS_encrypt() with an EC group order of 1. (CVE-2026-107496)
+      o Fixed possible NULL dereference in non-SMTP DANE clients. (CVE-2026-84786)
+
   Major changes between 1.1.1zg and 1.1.1zh [9 Jun 2026]
 
       o Fixed heap use-after-free in `PKCS7_verify()`. (CVE-2026-45447)

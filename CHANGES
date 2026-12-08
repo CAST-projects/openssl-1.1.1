@@ -7,6 +7,55 @@
  https://github.com/openssl/openssl/commits/ and pick the appropriate
  release branch.
 
+ Changes between 1.1.1zh and 1.1.1zk [8 Dec 2026]
+
+ *) Community build: the fixes of OpenSSL 1.1.1zi, 1.1.1zj and 1.1.1zk
+    (OpenSSL Extended LTS releases, not public) backported from the public
+    3.x fixes. Seven of them come from the Debian ELTS package
+    openssl 1.1.1w-0+deb11u9; CVE-2026-107493, CVE-2026-107496 and
+    CVE-2026-84786 are backported from the OpenSSL 3.5.10 commits.
+
+ *) Fixed DTLS retransmission of handshake messages from a stale buffer offset.
+    Severity: High
+    (CVE-2026-84782)
+
+ *) Fixed heap buffer overflow in CMS key unwrapping (AES-WRAP-PAD).
+    Severity: Moderate
+    (CVE-2026-63072)
+
+ *) Fixed excessive memory use buffering DTLS records for a future epoch.
+    Severity: Low
+    (CVE-2026-54874)
+
+ *) Fixed excessive memory allocation in relative CRLDP processing.
+    Severity: Low
+    (CVE-2026-35189)
+
+ *) Fixed timing side-channel in scalar multiplication for non-NIST EC curves.
+    Severity: Low
+    (CVE-2026-54872)
+
+ *) Fixed denial of service on unauthenticated and undersized DTLS 1.2 AEAD records.
+    Severity: Low
+    (CVE-2026-75806)
+
+ *) Fixed timing side-channel in SM2 signature generation.
+    Severity: Low
+    (CVE-2026-77696)
+
+ *) Fixed use-after-free in PEM_X509_INFO_read_bio() when appending to a
+    caller-supplied stack fails.
+    Severity: Low
+    (CVE-2026-107493)
+
+ *) Fixed infinite loop in CMS_encrypt() with an EC group order of 1.
+    Severity: Low
+    (CVE-2026-107496)
+
+ *) Fixed possible NULL dereference in non-SMTP DANE clients.
+    Severity: Low
+    (CVE-2026-84786)
+
  Changes between 1.1.1zg and 1.1.1zh [9 Jun 2026]
 
  *) Fixed heap use-after-free in `PKCS7_verify()`.
